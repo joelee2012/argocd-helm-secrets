@@ -40,6 +40,6 @@ RUN apt-get update && apt-get install -y \
 
 USER $ARGOCD_USER_ID
 
-RUN helm plugin install --version ${HELM_SECRETS_VERSION} https://github.com/jkroepke/helm-secrets \
-    && helm plugin install --version ${HELM_GIT_VERSION} https://github.com/aslafy-z/helm-git \
+RUN helm plugin install --version ${HELM_SECRETS_VERSION} https://github.com/jkroepke/helm-secrets --verify=false \
+    && helm plugin install --version ${HELM_GIT_VERSION} https://github.com/aslafy-z/helm-git --verify=false \
     && git config --global credential.helper store
